@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Learning Graf Berarah - Tugas Matematika Diskrit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">📊</span>
+                <span class="font-bold text-xl tracking-tight text-indigo-600">DigraphLearning</span>
+            </div>
+            <div class="flex flex-wrap gap-2 text-sm font-semibold">
+                <button onclick="switchTab('beranda')" id="btn-beranda" class="tab-btn px-4 py-2 rounded-lg bg-indigo-600 text-white transition">Beranda</button>
+                <button onclick="switchTab('teori')" id="btn-teori" class="tab-btn px-4 py-2 rounded-lg text-slate-600 hover:bg-slate-100 transition">Teori Dasar</button>
+                <button onclick="switchTab('kalkulator')" id="btn-kalkulator" class="tab-btn px-4 py-2 rounded-lg text-slate-600 hover:bg-slate-100 transition">Kalkulator & Pembuktian</button>
+                <button onclick="switchTab('kuis')" id="btn-kuis" class="tab-btn px-4 py-2 rounded-lg text-slate-600 hover:bg-slate-100 transition">Kuis Interaktif</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-8">
+
+        <section id="tab-beranda" class="tab-content space-y-8">
+            <div class="bg-gradient-to-br from-indigo-600 to-purple-700 text-white rounded-3xl p-8 md:p-12 text-center shadow-xl shadow-indigo-100">
+                <span class="bg-indigo-500/30 text-indigo-200 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full border border-indigo-400/20">Tugas Matematika Diskrit</span>
+                <h1 class="text-3xl md:text-5xl font-extrabold mt-4 tracking-tight leading-tight">Media Pembelajaran Interaktif:<br>Graf Berarah (Directed Graph)</h1>
+                <p class="text-indigo-100 max-w-2xl mx-auto mt-4 text-base md:text-lg">Pelajari konsep dasar, analisis derajat simpul (In-Degree & Out-Degree), matriks ketetanggaan, serta uji pemahamanmu secara langsung di sini.</p>
+                <div class="mt-8 flex flex-wrap justify-center gap-4">
+                    <button onclick="switchTab('teori')" class="bg-white text-indigo-600 font-bold px-6 py-3 rounded-xl shadow hover:bg-indigo-50 transition">Pelajari Materi</button>
+                    <button onclick="switchTab('kalkulator')" class="bg-indigo-500 hover:bg-indigo-400 text-white font-bold px-6 py-3 rounded-xl transition border border-indigo-400">Coba Kalkulator</button>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center max-w-md mx-auto">
+                <h3 class="font-bold text-slate-900 text-lg">Dibuat Oleh:</h3>
+                <p class="text-indigo-600 font-semibold text-base mt-1">Herwin M R Sitorus</p>
+                <p class="text-xs text-slate-500 font-mono mt-1">NIM. 2507920</p>
+                <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-400">Dosen Pengampu: 	Dr. Suprih Widodo, S.Si., M.T.</div>
+            </div>
+        </section>
+
+        <section id="tab-teori" class="tab-content space-y-6 hidden">
+            <div class="border-b border-slate-200 pb-4">
+                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Teori & Pengertian Dasar</h2>
+                <p class="text-slate-500 mt-1">Definisi formal dan hukum matematika pada graf berarah.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm md:col-span-2 space-y-4">
+                    <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                        <span class="text-indigo-600">▪</span> Apa itu Graf Berarah?
+                    </h3>
+                    <p class="text-slate-600 leading-relaxed text-sm md:text-base">
+                        <strong>Graf Berarah (Directed Graph atau Digraph)</strong> adalah struktur diskrit yang terdiri dari himpunan simpul (vertex) dan himpunan sisi (edge) di mana setiap sisinya memiliki arah spesifik. Jika terdapat sisi dari simpul <strong>u</strong> ke simpul <strong>v</strong>, sisi tersebut ditulis sebagai pasangan terurut <strong>(u, v)</strong>. Dalam hal ini, <strong>u</strong> disebut simpul asal dan <strong>v</strong> disebut simpul tujuan.
+                    </p>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-150 font-mono text-xs text-slate-600">
+                        Format Notasi: G = (V, E) <br>
+                        V = {A, B, C, D} (Himpunan Simpul) <br>
+                        E = {(A,B), (B,C)} (Himpunan Sisi Berarah)
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                        <span class="text-indigo-600">▪</span> Derajat Simpul
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Berbeda dengan graf biasa, derajat pada graf berarah dibagi menjadi dua jenis berdasarkan arah panah:
+                    </p>
+                    <div class="space-y-2 text-sm">
+                        <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-100">
+                            <strong class="text-emerald-800">1. In-Degree (d⁻(v))</strong>
+                            <p class="text-emerald-700 text-xs mt-0.5">Jumlah total sisi yang masuk/menuju ke simpul v.</p>
+                        </div>
+                        <div class="p-3 bg-amber-50 rounded-xl border border-amber-100">
+                            <strong class="text-amber-800">2. Out-Degree (d⁺(v))</strong>
+                            <p class="text-amber-700 text-xs mt-0.5">Jumlah total sisi yang keluar/meninggalkan simpul v.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <h3 class="text-lg font-bold text-slate-900">Hukum Jabat Tangan (Handshaking Lemma)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Jumlah derajat masuk semua simpul pada graf berarah akan selalu sama dengan jumlah derajat keluar semua simpul, dan nilainya sama dengan jumlah total sisi (|E|) graf tersebut.
+                    </p>
+                    <div class="bg-indigo-50 text-indigo-700 font-bold font-mono text-center py-3 rounded-xl border border-indigo-100 text-sm">
+                        ∑ d⁻(v) = ∑ d⁺(v) = |E|
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <h3 class="text-lg font-bold text-slate-900">Matriks Ketetanggaan (Adjacency Matrix)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Representasi graf berarah menggunakan matriks persegi n x n. Baris diartikan sebagai simpul asal, sedangkan kolom diartikan sebagai simpul tujuan.
+                    </p>
+                    <ul class="text-xs text-slate-500 space-y-1 list-disc pl-4">
+                        <li>Nilai <span class="font-mono bg-slate-100 px-1 text-slate-700 font-bold">1</span> jika ada sisi langsung dari asal ke tujuan.</li>
+                        <li>Nilai <span class="font-mono bg-slate-100 px-1 text-slate-700 font-bold">0</span> jika tidak ada hubungan sisi langsung.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-kalkulator" class="tab-content space-y-6 hidden">
+            <div class="border-b border-slate-200 pb-4">
+                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Kalkulator & Pembuktian Teorema</h2>
+                <p class="text-slate-500 mt-1">Masukkan data graf kamu sendiri atau gunakan contoh otomatis untuk melihat pembuktian hukum jabat tangan.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 items-start">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm md:col-span-1 space-y-4">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-bold text-slate-900">Input Data Graf</h3>
+                        <button onclick="loadContohSoal()" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 underline">Gunakan Contoh Soal</button>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Daftar Simpul</label>
+                        <input type="text" id="inputSimpul" class="w-full p-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none font-mono" placeholder="Contoh: A, B, C, D">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Daftar Sisi Berarah (Format: Asal-Tujuan)</label>
+                        <textarea id="inputSisi" rows="4" class="w-full p-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none font-mono" placeholder="Contoh: A-B, A-C, C-A, B-D, C-D"></textarea>
+                    </div>
+
+                    <button onclick="hitungGraf()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl transition shadow-md">
+                        Proses & Buktikan
+                    </button>
+                </div>
+
+                <div id="outputKosong" class="bg-white p-12 rounded-2xl border border-slate-200 shadow-sm md:col-span-2 text-center text-slate-400">
+                    <span class="text-4xl block mb-2">⚡</span>
+                    Silakan isi input di samping atau klik "Gunakan Contoh Soal", lalu tekan tombol Proses untuk memunculkan tabel derajat, matriks, dan pembuktian otomatis.
+                </div>
+
+                <div id="outputHasil" class="md:col-span-2 space-y-6 hidden">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h4 class="font-bold text-slate-900 mb-3 text-base">1. Tabel Perhitungan Derajat Simpul</h4>
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase text-slate-600">
+                                    <tr>
+                                        <th class="p-3">Simpul (v)</th>
+                                        <th class="p-3">In-Degree (d⁻(v))</th>
+                                        <th class="p-3">Out-Degree (d⁺(v))</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyDerajat" class="text-sm text-slate-700 divide-y divide-slate-100">
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col">
+                            <h4 class="font-bold text-slate-900 mb-3 text-base">2. Matriks Ketetanggaan</h4>
+                            <div id="matriksBox" class="flex-grow flex items-center justify-center bg-slate-900 text-indigo-300 font-mono text-base p-4 rounded-xl leading-relaxed tracking-widest text-center shadow-inner">
+                                </div>
+                        </div>
+
+                        <div id="boxStatus" class="p-6 rounded-2xl border flex flex-col justify-between shadow-sm">
+                            <div>
+                                <h4 class="font-bold text-slate-900 mb-1 text-base">3. Validasi Kebenaran</h4>
+                                <p class="text-xs text-slate-400 mb-4">Pembuktian persamaan Hukum Jabat Tangan Graf Berarah.</p>
+                                <div class="space-y-2 text-sm font-medium text-slate-700">
+                                    <div class="flex justify-between border-b border-slate-100 pb-1">
+                                        <span>Total In-Degree (∑ d⁻)</span>
+                                        <span id="outTotalIn" class="font-bold text-indigo-600">0</span>
+                                    </div>
+                                    <div class="flex justify-between border-b border-slate-100 pb-1">
+                                        <span>Total Out-Degree (∑ d⁺)</span>
+                                        <span id="outTotalOut" class="font-bold text-indigo-600">0</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Jumlah Sisi (|E|)</span>
+                                        <span id="outTotalSisi" class="font-bold text-indigo-600">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="badgeValidasi" class="mt-4 text-center font-bold text-xs uppercase tracking-wider py-2.5 rounded-xl">
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-kuis" class="tab-content space-y-6 hidden">
+            <div class="border-b border-slate-200 pb-4">
+                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Kuis Interaktif Mandiri</h2>
+                <p class="text-slate-500 mt-1">Uji pemahaman teoritis dan analitismu seputar Graf Berarah.</p>
+            </div>
+
+            <div class="max-w-2xl mx-auto bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                <div class="space-y-3 question-block">
+                    <p class="font-bold text-slate-900 text-base">1. Pada sebuah graf berarah, jika total seluruh In-Degree dari semua simpul adalah 15, berapakah jumlah seluruh Out-Degree pada graf tersebut?</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                        <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer transition">
+                            <input type="radio" name="q1" value="salah" class="text-indigo-600 focus:ring-indigo-500"> 7.5
+                        </label>
+                        <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer transition">
+                            <input type="radio" name="q1" value="salah" class="text-indigo-600 focus:ring-indigo-500"> 10
+                        </label>
+                        <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer transition">
+                            <input type="radio" name="q1" value="benar" class="text-indigo-600 focus:ring-indigo-500"> 15
+                        </label>
+                        <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer transition">
+                            <input type="radio" name="q1" value="salah" class="text-indigo-600 focus:ring-indigo-500"> 30
+                        </label>
+                    </div>
+                    <div id="pembahasan-q1" class="hidden text-xs p-3 rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-100">
+                        <strong>Pembahasan:</strong> Berdasarkan Teorema Lema Jabat Tangan Graf Berarah, ∑ d⁻(v) = ∑ d⁺(v). Jadi jika total In-Degree adalah 15, total Out-Degree wajib bernilai 15.
+                    </div>
+                </div>
+
+                <hr class="border-slate-100">
+
+                <div class="space-y-3 question-block">
+                    <p class="font-bold text-slate-900 text-base">2. Di dalam konsep matriks ketetanggaan (adjacency matrix) pada graf berarah, baris pada matriks merepresentasikan simpul apa?</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                        <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer transition">
+                            <input type="radio" name="q2" value="benar" class="text-indigo-600 focus:ring-indigo-500"> Simpul Asal (Source)
+                        </label>
+                        <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer transition">
+                            <input type="radio" name="q2" value="salah" class="text-indigo-600 focus:ring-indigo-500"> Simpul Tujuan (Target)
+                        </label>
+                        <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer transition">
+                            <input type="radio" name="q2" value="salah" class="text-indigo-600 focus:ring-indigo-500"> Simpul Derajat Tertinggi
+                        </label>
+                        <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer transition">
+                            <input type="radio" name="q2" value="salah" class="text-indigo-600 focus:ring-indigo-500"> Simpul Terisolasi
+                        </label>
+                    </div>
+                    <div id="pembahasan-q2" class="hidden text-xs p-3 rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-100">
+                        <strong>Pembahasan:</strong> Aturan baku matriks ketetanggaan graf berarah memetakan baris sebagai simpul asal (titik awal panah) dan kolom sebagai simpul tujuan (titik akhir panah).
+                    </div>
+                </div>
+
+                <div class="pt-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <button onclick="koreksiKuis()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl transition shadow">Cek Jawaban Anda</button>
+                    <div id="skorKuis" class="text-sm font-bold text-slate-800 hidden"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-400">
+        <p>&copy; 2026 Tugas Besar Matematika Diskrit. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // 1. SISTEM PERPINDAHAN TAB (SPA)
+        function switchTab(tabId) {
+            // Sembunyikan semua konten tab
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            // Tampilkan tab yang dipilih
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+            // Reset style semua tombol tab navbar
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+            });
+            // Aktifkan style tombol yang diklik
+            let activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+            activeBtn.classList.add('bg-indigo-600', 'text-white');
+        }
+
+        // 2. RUNTIME PRESET INPUT KALKULATOR
+        function loadContohSoal() {
+            document.getElementById('inputSimpul').value = "A, B, C, D";
+            document.getElementById('inputSisi').value = "A-B, A-C, C-A, B-D, C-D";
+        }
+
+        // 3. CORE LOGIC KALKULATOR GRAF BERARAH
+        function hitungGraf() {
+            let simpulRaw = document.getElementById('inputSimpul').value;
+            let sisiRaw = document.getElementById('inputSisi').value;
+
+            if (!simpulRaw.trim() || !sisiRaw.trim()) {
+                alert("Mohon masukkan data simpul dan sisi terlebih dahulu!");
+                return;
+            }
+
+            // Parsing Array
+            let simpul = simpulRaw.split(',').map(s => s.trim()).filter(s => s !== "");
+            let sisi = sisiRaw.split(',').map(s => s.trim().split('-').map(v => v.trim())).filter(s => s.length === 2);
+
+            // Inisialisasi Objek Derajat & Matriks
+            let derajat = {};
+            simpul.forEach(v => { derajat[v] = { in: 0, out: 0 }; });
+            let n = simpul.length;
+            let matriks = Array.from({ length: n }, () => Array(n).fill(0));
+
+            // Isi nilai perhitungan data
+            sisi.forEach(edge => {
+                let asal = edge[0];
+                let tujuan = edge[1];
+
+                if (derajat[asal] !== undefined && {}.hasOwnProperty.call(derajat, asal)) derajat[asal].out += 1;
+                if (derajat[tujuan] !== undefined && {}.hasOwnProperty.call(derajat, tujuan)) derajat[tujuan].in += 1;
+
+                let idxAsal = simpul.indexOf(asal);
+                let idxTujuan = simpul.indexOf(tujuan);
+                if (idxAsal !== -1 && idxTujuan !== -1) {
+                    matriks[idxAsal][idxTujuan] = 1;
+                }
+            });
+
+            // Akumulasi Total Sum
+            let totalIn = 0, totalOut = 0;
+            for (let v in derajat) {
+                totalIn += derajat[v].in;
+                totalOut += derajat[v].out;
+            }
+            let isValid = (totalIn === totalOut) && (totalIn === sisi.length);
+
+            // TAMPILKAN OUTPUT KE UI HTML
+            // Render Tabel
+            let tbody = document.getElementById('tbodyDerajat');
+            tbody.innerHTML = "";
+            simpul.forEach(v => {
+                tbody.innerHTML += `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="p-3 font-bold text-slate-900">${v}</td>
+                        <td class="p-3 text-emerald-600 font-semibold">${derajat[v].in}</td>
+                        <td class="p-3 text-amber-600 font-semibold">${derajat[v].out}</td>
+                    </tr>
+                `;
+            });
+
+            // Render Matriks Adjacency
+            let matriksBox = document.getElementById('matriksBox');
+            let txtMatriks = "";
+            matriks.forEach(row => {
+                txtMatriks += `[  ${row.join('   ')}  ]<br>`;
+            });
+            matriksBox.innerHTML = `<div>${txtMatriks}</div>`;
+
+            // Update Lembaran Validasi Teorema
+            document.getElementById('outTotalIn').innerText = totalIn;
+            document.getElementById('outTotalOut').innerText = totalOut;
+            document.getElementById('outTotalSisi').innerText = sisi.length;
+
+            let badge = document.getElementById('badgeValidasi');
+            let box = document.getElementById('boxStatus');
+            if(isValid) {
+                badge.innerText = "✓ Teorema Terbukti Benar";
+                badge.className = "mt-4 text-center font-bold text-xs uppercase tracking-wider py-2.5 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-200";
+                box.className = "p-6 rounded-2xl border border-emerald-100 flex flex-col justify-between bg-emerald-50/20 shadow-sm";
+            } else {
+                badge.innerText = "✕ Data Tidak Sinkron";
+                badge.className = "mt-4 text-center font-bold text-xs uppercase tracking-wider py-2.5 rounded-xl bg-rose-100 text-rose-800 border border-rose-200";
+                box.className = "p-6 rounded-2xl border border-rose-100 flex flex-col justify-between bg-rose-50/20 shadow-sm";
+            }
+
+            // Tampilkan komponen output area
+            document.getElementById('outputKosong').classList.add('hidden');
+            document.getElementById('outputHasil').classList.remove('hidden');
+        }
+
+        // 4. LOGIKA KOREKSI KUIS INTERAKTIF
+        function koreksiKuis() {
+            let skor = 0;
+            let q1 = document.querySelector('input[name="q1"]:checked');
+            let q2 = document.querySelector('input[name="q2"]:checked');
+
+            if(!q1 || !q2) {
+                alert("Mohon jawab seluruh pertanyaan kuis terlebih dahulu!");
+                return;
+            }
+
+            if(q1.value === "benar") skor += 50;
+            if(q2.value === "benar") skor += 50;
+
+            // Buka pembahasan teks kuis
+            document.getElementById('pembahasan-q1').classList.remove('hidden');
+            document.getElementById('pembahasan-q2').classList.remove('hidden');
+
+            // Cetak total skor nilai akhir
+            let skorBox = document.getElementById('skorKuis');
+            skorBox.innerText = `Skor Akhir Anda: ${skor} / 100`;
+            skorBox.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
